@@ -889,6 +889,12 @@ async function runBc() {
         throw new Error(msg);
       }
       const results = data.results || [];
+      // 在網頁端把結果狀態寫回去，就算函式是舊版也能分出大型連鎖和找不到
+      for (const r of results) {
+        if (['found', 'big', 'none'].includes(r.status)) {
+          await sb.from('birthday_brands').update({ counties_status: r.status }).eq('brand', r.brand);
+        }
+      }
       for (const r of results) {
         if (r.status === 'found') addLog(`${r.brand}：${r.counties.join('、')}`, 'ok');
         else if (r.status === 'big') addLog(`${r.brand}：大型連鎖，留空白`);
@@ -920,7 +926,12 @@ async function runBc() {
 // Google 找不到分店的品牌，整理出來讓站主手動補
 async function loadBcMiss() {
   const el = $('#bc-miss');
-  const { data, error } = await sb.from('birthday_brands').select('id,brand,counties').eq('counties_status', 'none').order('brand');
+  // 舊版查詢函式不會記錄狀態，所以「查過、縣市空白、沒有狀態」的也算找不到
+  const { data, error } = await sb
+    .from('birthday_brands')
+    .select('id,brand,counties,counties_status,counties_checked_at')
+    .or('counties_status.eq.none,and(counties_status.is.null,counties_checked_at.not.is.null,counties.eq.{})')
+    .order('brand');
   if (error) {
     $('#bc-miss-box').hidden = true;
     return;
