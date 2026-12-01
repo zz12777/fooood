@@ -1,6 +1,6 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { mark, icon } from './art.js?v=20261123b';
-import { lang, t, catName, areaName, translateDom, mountLangToggle } from './i18n.js?v=20261123d';
+import { lang, t, catName, areaName, translateDom, mountLangToggle } from './i18n.js?v=20261201';
 import { WHEN_LABEL, whenOf } from './bdaytime.js?v=20261123';
 import { downloadPlan } from './planimage.js?v=20261123';
 import { COUNTIES, FOODS, buildPlan } from './bdayquiz.js?v=20261123b';

@@ -229,7 +229,7 @@ const CATS = {
   拉麵: 'Ramen', 牛肉麵: 'Beef noodles', 冰品甜點: 'Desserts', 飲料: 'Drinks', 鐵板燒: 'Teppanyaki',
   鹹水雞: 'Salted chicken', 熱炒: 'Stir fry', 牛排: 'Steak', 海鮮: 'Seafood', 壽司: 'Sushi', 咖哩飯: 'Curry rice',
   '炸雞/炸物': 'Fried chicken', 麵線: 'Vermicelli', 漢堡: 'Burgers', 麻辣燙: 'Mala soup', 小吃: 'Snacks',
-  吃到飽: 'Buffet', 素食: 'Vegetarian', 早午餐店: 'Brunch',
+  吃到飽: 'Buffet', 娛樂: 'Entertainment', 素食: 'Vegetarian', 早午餐店: 'Brunch',
 };
 
 // 地區名稱：用官方羅馬拼音，標籤上用短的寫法
