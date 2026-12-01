@@ -19,13 +19,23 @@ export const FOODS = [
   { id: 'drink', label: '飲料、咖啡', tags: ['飲料', '咖啡廳'], title: '手搖控壽星' },
 ];
 
-// 一天的時段，每段只看對應標籤的優惠
+// 一天的時段：吃的四站，加上最多兩站娛樂（白天活動、晚上續攤）
 export const SLOTS = [
   { id: 'morning', label: '早上', tags: ['飲料', '咖啡廳', '早午餐'] },
   { id: 'lunch', label: '中午', tags: ['日式', '飯', '麵', '拉麵', '牛肉麵', '韓式', '泰式', '義式', '西式', '港式', '炸雞/炸物', '漢堡', '台式小吃', '披薩', '壽司', '印度', '鐵板燒', '早午餐'] },
+  { id: 'activity', label: '下午活動', fun: 'day' },
   { id: 'afternoon', label: '下午', tags: ['冰品甜點'] },
   { id: 'dinner', label: '晚上', tags: ['燒烤/串燒', '火鍋', '牛排', '吃到飽', '鐵板燒', '韓式', '泰式', '日式', '西式', '義式'] },
+  { id: 'night', label: '晚上續攤', fun: 'night' },
 ];
+
+// 娛樂分兩種：KTV 適合晚上續攤，電影院、樂園適合白天
+const isNightFun = (b) => /ktv|歡唱|錢櫃|好樂迪|包廂/i.test(`${b.brand} ${b.offer}`);
+function slotFits(slot, b) {
+  const tags = b.tags || [];
+  if (slot.fun) return tags.includes('娛樂') && (slot.fun === 'night') === isNightFun(b);
+  return !tags.includes('娛樂') && overlap(tags, slot.tags);
+}
 
 const REGION = /^(台北|新北|基隆|桃園|新竹|苗栗|台中|彰化|南投|雲林|嘉義|台南|高雄|屏東|宜蘭|花蓮|台東|澎湖|金門|連江)/;
 const NUM = { 一: 1, 二: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
@@ -70,12 +80,12 @@ export function buildPlan(brands, answers, rnd = Math.random) {
   for (const slot of SLOTS) {
     let best = null;
     for (const b of pool) {
-      if (used.has(b.id) || !overlap(b.tags || [], slot.tags)) continue;
+      if (used.has(b.id) || !slotFits(slot, b)) continue;
       const w = whenOf(b);
       const need = partyMin(b);
       const reasons = [];
       let score = rnd() * 1.5;
-      if (overlap(b.tags || [], pref)) score += 3;
+      if (!slot.fun && overlap(b.tags || [], pref)) score += 3;
       if (answers.day === 'birthday' && (w === 'day' || w === 'day_month')) {
         score += slot.id === 'dinner' || slot.id === 'lunch' ? 3 : 1.5;
       }

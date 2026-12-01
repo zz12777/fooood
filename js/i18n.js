@@ -202,6 +202,8 @@ const EN = {
   '中午': 'Lunch',
   '下午': 'Afternoon',
   '晚上': 'Dinner',
+  '下午活動': 'Afternoon fun',
+  '晚上續攤': 'After dinner',
   '生日當天限定': 'Birthday only deal',
   '{n} 人以上同行適用': 'For groups of {n}+',
   '在 Google Map 找{county}的分店': 'Find branches in {county} on Google Maps',
